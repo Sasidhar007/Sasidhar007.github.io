@@ -61,7 +61,7 @@
           <span>saved yearly by the ingestion framework</span>
         </article>
         <article class="metric reveal">
-          <strong>1 hr</strong>
+          <strong>3 hrs</strong>
           <span>new pipeline time, down from 3 days</span>
         </article>
       </div>
@@ -119,7 +119,7 @@
             </div>
             <ul>
               <li><strong>Team leadership:</strong> Manage a cross-functional team of 5 engineers — task assignment, code reviews, and technical mentorship. SME for outbound claims data.</li>
-              <li><strong>Pipeline framework:</strong> Architected an outbound framework that cut new-pipeline development from 3 days to 1 hour and runtime by 80%. It now powers all outbound delivery.</li>
+              <li><strong>Outbound delivery framework:</strong> Architected and led a Databricks Lakehouse framework on Delta tables and PySpark that cut new-pipeline time from 3 days to 3 hours and runtime by about 80%. Built for efficiency, observability, governance, and auditability — including where each claim was sent — with incremental load that catches late-arriving claims so delivery stays complete.</li>
               <li><strong>Observability:</strong> Designed real-time metrics, anomaly detection, and alerting so SLA management is proactive instead of reactive.</li>
               <li><strong>Data quality:</strong> Built modular validation layers that raised reliability and trust in partner-facing datasets.</li>
               <li><strong>Customer.io:</strong> Designed a scalable ingestion path for member and claims data, including field mappings and event schemas for lifecycle campaigns.</li>
@@ -233,6 +233,40 @@
         <h2 class="section-title">Case studies</h2>
         <div class="cases">
           <article class="case">
+            <p class="lang">Databricks · Delta Lake · PySpark · Looker · pytest</p>
+            <h3>Outbound claims delivery with lineage and late-arriving loads</h3>
+            <p>
+              Partner delivery used to mean a new outbound pipeline for every
+              destination. I architected and led a Databricks Lakehouse
+              framework on Delta tables and PySpark so a new feed is
+              configuration and reuse — development time dropped from 3 days
+              to 3 hours, runtime about 80%. The same path now powers outbound
+              delivery.
+            </p>
+            <p>
+              Looker sits on operational metrics as the observability layer:
+              files out, volume, latency, and failures. Underneath, pytest and
+              a validation layer catch schema and completeness issues before
+              a partner does. The platform is built for governance and
+              auditability: every location a claim was sent is on the trail.
+            </p>
+            <p>
+              When incremental load is on, late-arriving claims are picked up
+              in a later run instead of being dropped. Delivery stays complete,
+              with no silent gap in the book.
+            </p>
+            <div class="chips">
+              <span class="chip"><img src="assets/icons/databricks.svg" alt="">Databricks</span>
+              <span class="chip"><img src="assets/icons/delta.svg" alt="">Delta Lake</span>
+              <span class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</span>
+              <span class="chip"><img src="assets/icons/looker.svg" alt="">Looker</span>
+              <span class="chip"><img src="assets/icons/pytest.svg" alt="">pytest</span>
+              <span class="chip">Incremental load</span>
+              <span class="chip">Lineage / audit</span>
+            </div>
+          </article>
+
+          <article class="case">
             <p class="lang">Customer.io · Amplitude · lifecycle email</p>
             <h3>Targeted member campaigns from product behavior</h3>
             <p>
@@ -258,38 +292,6 @@
               <span class="chip"><img src="assets/icons/amplitude.svg" alt="">Amplitude</span>
               <span class="chip">Event schemas</span>
               <span class="chip">Lifecycle campaigns</span>
-            </div>
-          </article>
-
-          <article class="case">
-            <p class="lang">PySpark · Databricks · Delta Lake · Looker · pytest</p>
-            <h3>Outbound framework with observability and data-quality gates</h3>
-            <p>
-              Partner delivery used to mean a new outbound pipeline for every
-              destination. I led a PySpark framework on Databricks Delta Lake so
-              a new feed was configuration and reuse, not a three-day build. The
-              same path now powers outbound delivery, and runtime dropped about
-              80%.
-            </p>
-            <p>
-              Looker sat on top of operational metrics as the observability
-              layer: which files went out, volume, latency, and failures. Ops,
-              engineering, and leadership could inspect the same KPIs instead of
-              digging through job logs after a miss.
-            </p>
-            <p>
-              Underneath, I tightened pytest coverage on shared functions and
-              added rigorous cases for the paths that actually break feeds.
-              A modular validation layer ran in front of delivery — schema,
-              completeness, and data-quality checks — so bad files failed in
-              the platform, not at the partner.
-            </p>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</span>
-              <span class="chip"><img src="assets/icons/databricks.svg" alt="">Databricks</span>
-              <span class="chip"><img src="assets/icons/delta.svg" alt="">Delta Lake</span>
-              <span class="chip"><img src="assets/icons/looker.svg" alt="">Looker</span>
-              <span class="chip"><img src="assets/icons/pytest.svg" alt="">pytest</span>
             </div>
           </article>
 

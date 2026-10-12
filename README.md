@@ -6,7 +6,7 @@ Personal site for a Senior Data Engineer / Tech Lead. Static HTML, CSS, and Java
 
 ## What’s on the site
 
-- Experience and case studies (Customer.io + Amplitude, outbound Databricks framework, inbound SFTP / Oracle / Tableau)
+- Experience and case studies (Databricks outbound delivery with late-arriving claims, Customer.io + Amplitude, inbound SFTP / Oracle / Tableau)
 - Skills with tool logos
 - Contact form (no public email or phone)
 - Sign-off: “May the insights of data be with you.”
