@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sasidhar Mukthinuthalapati — Senior Data Engineer</title>
   <meta name="description" content="Senior Data Engineer and tech lead in Chicago. 8+ years building scalable data platforms, ELT systems, and observability for healthcare, fintech, and analytics.">
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#f6f6f2">
   <link rel="canonical" href="https://sasidhar007.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050505'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='IBM Plex Mono,monospace' font-size='22' fill='%23d4af37'%3ESM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='IBM Plex Mono,monospace' font-size='22' fill='%23ffffff'%3ESM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,71 +26,113 @@
       <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
         <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="top">
-      <p class="eyebrow reveal">Chicago · Senior Data Engineer · Tech Lead</p>
-      <h1 class="reveal">Platforms that deliver. On time. With trust.</h1>
-      <p class="lede reveal">
-        I build data platforms that take less time to stand up, move more data,
-        and cost less to run.
-      </p>
-      <div class="actions reveal">
-        <a class="btn btn-primary" href="#contact">Get in touch</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/sasidhar1105/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/Sasidhar007" target="_blank" rel="noreferrer">GitHub</a>
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Chicago · Senior Data Engineer · Tech Lead</p>
+          <h1 class="reveal">Platforms that deliver. On time. <span class="hl">With trust.</span></h1>
+          <p class="lede reveal">
+            I build data platforms that take less time to stand up, move more data,
+            and cost less to run.
+          </p>
+          <div class="actions reveal">
+            <a class="btn btn-primary" href="#contact">Get in touch</a>
+            <a class="btn btn-ghost" href="#work">See the work</a>
+          </div>
+          <p class="hero-links reveal">
+            <a href="https://www.linkedin.com/in/sasidhar1105/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/Sasidhar007" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </p>
+        </div>
+
+        <figure class="flow reveal" aria-label="Outbound flow: records are read from Delta tables, a config-driven PySpark job on Databricks runs checks, and files go out to each destination.">
+          <div class="flow-bar">
+            <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>outbound · daily run</span>
+          </div>
+          <div class="flow-body">
+            <div class="flow-node">
+              <span class="flow-k">Read</span>
+              <strong>Source records</strong>
+              <small>Delta tables</small>
+            </div>
+            <div class="flow-pipe" aria-hidden="true"><i></i></div>
+            <div class="flow-node flow-node-main">
+              <span class="flow-k">Run</span>
+              <strong>PySpark on Databricks</strong>
+              <small>one config per feed</small>
+              <ul class="flow-checks">
+                <li>schema checks</li>
+                <li>business rules</li>
+                <li>send history</li>
+              </ul>
+            </div>
+            <div class="flow-pipe" aria-hidden="true"><i></i></div>
+            <div class="flow-out">
+              <div class="flow-node flow-node-sm"><strong>Destination A</strong></div>
+              <div class="flow-node flow-node-sm"><strong>Destination B</strong></div>
+              <div class="flow-node flow-node-sm flow-node-new"><strong>New feed</strong><small>config only</small></div>
+            </div>
+          </div>
+          <pre class="flow-config" aria-hidden="true"><span class="c"># new_feed.yml</span>
+<span class="k">feed:</span>        destination_c
+<span class="k">source:</span>      source_table
+<span class="k">format:</span>      csv
+<span class="k">schedule:</span>    daily
+<span class="k">checks:</span>      [schema, rules]</pre>
+        </figure>
       </div>
 
-      <div class="metrics">
-        <article class="metric reveal">
-          <p class="step">Stand it up</p>
-          <strong>3 hrs</strong>
-          <span>A new outbound feed, down from 3 days.</span>
-        </article>
-        <article class="metric reveal">
-          <p class="step">Move more</p>
-          <strong>85%</strong>
-          <span>More throughput through the ingestion framework.</span>
-        </article>
-        <article class="metric reveal">
-          <p class="step">Spend less</p>
-          <strong>$75K+</strong>
-          <span>A year kept off that same infrastructure.</span>
-        </article>
+      <div class="wrap">
+        <div class="metrics">
+          <article class="metric reveal">
+            <p class="step">Stand it up</p>
+            <strong>3 days → 3 hrs</strong>
+            <span>To ship a new outbound feed.</span>
+          </article>
+          <article class="metric reveal">
+            <p class="step">Move more</p>
+            <strong>85%</strong>
+            <span>More throughput through the ingestion framework.</span>
+          </article>
+          <article class="metric reveal">
+            <p class="step">Spend less</p>
+            <strong>$75K+</strong>
+            <span>A year kept off that same infrastructure.</span>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="about">
       <div class="wrap">
-        <p class="section-label">About</p>
-        <h2 class="section-title">I turn ambiguous problems into platforms teams rely on.</h2>
         <div class="about-grid">
-          <div class="panel">
-            <p>
-              Senior Data Engineer with 8+ years across healthcare, fintech, and analytics.
-              I turn ambiguous problems into concrete platforms: distributed pipelines,
-              observability, and data-quality controls that hold up under real SLAs.
-            </p>
-            <p>
-              I care about the last mile — partner-facing delivery, operational metrics,
-              and the reviews and mentorship that keep a team shipping without firefighting.
-            </p>
-            <p>
-              The tools changed from Hive and Sqoop to Databricks. The habits
-              did not: config over custom code, loads that are safe to rerun,
-              checks before anything is marked ready, and a clear owner for
-              every failure.
-            </p>
-            <p>B.S. and M.S. in Computer Science. Based in Chicago.</p>
+          <div>
+            <p class="section-label">About</p>
+            <h2 class="section-title">I turn ambiguous problems into platforms teams rely on.</h2>
+            <div class="prose">
+              <p>
+                Senior Data Engineer with 8+ years across healthcare, fintech, and analytics.
+                I turn ambiguous problems into concrete platforms: distributed pipelines,
+                observability, and data-quality controls that hold up under real SLAs.
+              </p>
+              <p>
+                I care about the last mile — partner-facing delivery, operational metrics,
+                and the reviews and mentorship that keep a team shipping without firefighting.
+                B.S. and M.S. in Computer Science. Based in Chicago.
+              </p>
+            </div>
           </div>
-          <aside class="panel now-card">
-            <h3>Currently</h3>
+          <aside class="now-card">
+            <p class="now-k">Currently</p>
             <p class="meta">
               <img class="company-logo company-logo-sm" src="assets/logos/collective-health.svg" alt="">
               Collective Health · Apr 2022 – Present
@@ -101,6 +143,34 @@
             </p>
           </aside>
         </div>
+
+        <div class="principles">
+          <p class="principles-intro">
+            The tools changed from Hive and Sqoop to Databricks. The habits did not.
+          </p>
+          <ol class="principle-list">
+            <li>
+              <span class="num">01</span>
+              <h3>Config over custom code</h3>
+              <p>A new feed should be a config change, not another pipeline to maintain.</p>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <h3>Safe to rerun</h3>
+              <p>Idempotent loads and state tracking, so a failed run picks up where it stopped.</p>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <h3>Checks before ready</h3>
+              <p>Validation runs before anything leaves the platform, not after a partner notices.</p>
+            </li>
+            <li>
+              <span class="num">04</span>
+              <h3>An owner for every failure</h3>
+              <p>Volume, latency, and failures are visible, and someone is on the hook for each one.</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -110,129 +180,65 @@
         <h2 class="section-title">Selected roles</h2>
         <div class="timeline">
           <article class="job">
-            <div class="job-head">
-              <div class="job-brand">
-                <span class="logo-plate" aria-hidden="true">
-                  <img class="company-logo" src="assets/logos/collective-health.svg" alt="">
-                </span>
-                <div>
-                  <h3>Senior Data Engineer / Tech Lead</h3>
-                  <div class="company">Collective Health, Inc.</div>
-                </div>
-              </div>
-              <div class="dates">Apr 2022 – Present</div>
+            <div class="job-meta">
+              <span class="logo-plate" aria-hidden="true">
+                <img class="company-logo" src="assets/logos/collective-health.svg" alt="">
+              </span>
+              <p class="dates">Apr 2022 – Present</p>
             </div>
-            <ul>
-              <li><strong>Team leadership:</strong> Manage a cross-functional team of 5 engineers — task assignment, code reviews, and technical mentorship. SME for outbound claims data.</li>
-              <li><strong>Outbound delivery:</strong> Led a PySpark framework on Databricks, designed with Ops and Compliance, that reads claims from Delta tables. A new outbound feed is a config file, so a feed that took 3 days now takes about 3 hours. The job shows where each claim was sent. Incremental load picks up claims that landed after the last cutoff, so a late claim still goes out.</li>
-              <li><strong>Observability:</strong> Designed real-time metrics, anomaly detection, and alerting so SLA management is proactive instead of reactive.</li>
-              <li><strong>Data quality:</strong> Built a modular validation layer that runs before a dataset is marked ready, so schema and completeness issues surface before delivery instead of after.</li>
-              <li><strong>Customer.io:</strong> Built the path that feeds Customer.io for email broadcasts — including claims-processing updates — and publishes events that power targeted outreach.</li>
-              <li><strong>Self-service analytics:</strong> Looker dashboards on operational KPIs — latency, volume, failure rates — for ops, engineering, and leadership.</li>
-            </ul>
+            <div class="job-body">
+              <h3>Senior Data Engineer / Tech Lead</h3>
+              <p class="company">Collective Health, Inc.</p>
+              <ul>
+                <li><strong>Team leadership:</strong> Manage a cross-functional team of 5 engineers — task assignment, code reviews, and technical mentorship. SME for outbound claims data.</li>
+                <li><strong>Outbound delivery:</strong> Led a PySpark framework on Databricks, designed with Ops and Compliance, that reads claims from Delta tables. A new outbound feed is a config file, so a feed that took 3 days now takes about 3 hours. The job shows where each claim was sent. Incremental load picks up claims that landed after the last cutoff, so a late claim still goes out.</li>
+                <li><strong>Observability:</strong> Designed real-time metrics, anomaly detection, and alerting so SLA management is proactive instead of reactive.</li>
+                <li><strong>Data quality:</strong> Built a modular validation layer that runs before a dataset is marked ready, so schema and completeness issues surface before delivery instead of after.</li>
+                <li><strong>Customer.io:</strong> Built the path that feeds Customer.io for email broadcasts — including claims-processing updates — and publishes events that power targeted outreach.</li>
+                <li><strong>Self-service analytics:</strong> Looker dashboards on operational KPIs — latency, volume, failure rates — for ops, engineering, and leadership.</li>
+              </ul>
+            </div>
           </article>
 
           <article class="job">
-            <div class="job-head">
-              <div class="job-brand">
-                <span class="logo-plate logo-plate-wide" aria-hidden="true">
-                  <img class="company-logo company-logo-wide" src="assets/logos/remedy.png" alt="">
-                </span>
+            <div class="job-meta">
+              <span class="logo-plate logo-plate-wide" aria-hidden="true">
+                <img class="company-logo company-logo-wide" src="assets/logos/remedy.png" alt="">
+              </span>
+              <p class="dates">Sept 2018 – Apr 2022</p>
+            </div>
+            <div class="job-body">
+              <h3>Data Engineer II</h3>
+              <p class="company">Remedy Analytics, Inc.</p>
+              <ul>
+                <li><strong>Ingestion framework:</strong> Python, Shell, Hive, and Sqoop pipeline built around idempotent loads and state tracking, so a rerun picks up where it stopped. Improved throughput by 85% and saved $75K+ a year.</li>
+                <li><strong>Monitoring:</strong> Proactive alerting for QA and ELT stability, shortening incident response and stabilizing production delivery.</li>
+                <li><strong>Regulatory compliance:</strong> Led medication data audits with PL/SQL and complex SQL across pharmacy and claims datasets.</li>
+                <li><strong>Mentorship:</strong> Coached the team on automation, auditing, and scalable data engineering.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job job-earlier">
+            <div class="job-meta">
+              <p class="dates">2015 – 2018</p>
+            </div>
+            <div class="job-body">
+              <h3>Earlier</h3>
+              <dl class="earlier">
                 <div>
-                  <h3>Data Engineer II</h3>
-                  <div class="company">Remedy Analytics, Inc.</div>
+                  <dt>Junior Data Engineer · Pegasus Knowledge Solutions <span>Aug 2018 – Sept 2018</span></dt>
+                  <dd>Legacy SQL Server to Cassandra migration with PySpark and Spark SQL.</dd>
                 </div>
-              </div>
-              <div class="dates">Sept 2018 – Apr 2022</div>
-            </div>
-            <ul>
-              <li><strong>Ingestion framework:</strong> Python, Shell, Hive, and Sqoop pipeline built around idempotent loads and state tracking, so a rerun picks up where it stopped. Improved throughput by 85% and saved $75K+ a year.</li>
-              <li><strong>Monitoring:</strong> Proactive alerting for QA and ELT stability, shortening incident response and stabilizing production delivery.</li>
-              <li><strong>Regulatory compliance:</strong> Led medication data audits with PL/SQL and complex SQL across pharmacy and claims datasets.</li>
-              <li><strong>Mentorship:</strong> Coached the team on automation, auditing, and scalable data engineering.</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="panel earlier">
-          <h3>Earlier</h3>
-          <div class="earlier-item">
-            <strong>Junior Data Engineer</strong> · Pegasus Knowledge Solutions · Aug 2018 – Sept 2018
-            — Legacy SQL Server to Cassandra migration with PySpark and Spark SQL.
-          </div>
-          <div class="earlier-item">
-            <strong>Research Analyst</strong> · BG Financial Services Technology Consulting · Feb 2018 – Aug 2018
-            — Automated cryptocurrency API ingestion and ML forecasting models.
-          </div>
-          <div class="earlier-item">
-            <strong>Project Engineer</strong> · Wipro Limited, India · Feb 2015 – Jul 2015
-            — MediClaim on JDEdwards to automate medical claims processing.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="wrap">
-        <p class="section-label">Skills</p>
-        <h2 class="section-title">What I work with</h2>
-        <div class="skills-grid">
-          <article class="panel skill-group">
-            <h3>Languages</h3>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/python.svg" alt="">Python</span>
-              <span class="chip"><img src="assets/icons/scala.svg" alt="">Scala</span>
-              <span class="chip"><img src="assets/icons/java.svg" alt="">Java</span>
-              <span class="chip"><img src="assets/icons/sql.svg" alt="">SQL</span>
-              <span class="chip"><img src="assets/icons/r.svg" alt="">R</span>
-              <span class="chip"><img src="assets/icons/shell.svg" alt="">Shell</span>
-            </div>
-          </article>
-          <article class="panel skill-group">
-            <h3>Big data &amp; distributed systems</h3>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/spark.svg" alt="">Apache Spark</span>
-              <span class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</span>
-              <span class="chip"><img src="assets/icons/spark.svg" alt="">Spark SQL</span>
-              <span class="chip"><img src="assets/icons/hadoop.svg" alt="">Hadoop</span>
-              <span class="chip"><img src="assets/icons/hive.svg" alt="">Hive</span>
-              <span class="chip"><img src="assets/icons/delta.svg" alt="">Delta Lake</span>
-              <span class="chip"><img src="assets/icons/iceberg.svg" alt="">Iceberg</span>
-            </div>
-          </article>
-          <article class="panel skill-group">
-            <h3>Platforms &amp; cloud</h3>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/databricks.svg" alt="">Databricks</span>
-              <span class="chip"><img src="assets/icons/delta.svg" alt="">Delta Live Tables</span>
-              <span class="chip"><img src="assets/icons/airflow.svg" alt="">Airflow</span>
-              <span class="chip"><img src="assets/icons/ec2.svg" alt="">AWS EC2</span>
-              <span class="chip"><img src="assets/icons/s3.svg" alt="">AWS S3</span>
-            </div>
-          </article>
-          <article class="panel skill-group">
-            <h3>BI tools</h3>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/looker.svg" alt="">Looker</span>
-              <span class="chip"><img src="assets/icons/tableau.svg" alt="">Tableau</span>
-            </div>
-          </article>
-          <article class="panel skill-group">
-            <h3>Databases</h3>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/sqlserver.svg" alt="">SQL Server</span>
-              <span class="chip"><img src="assets/icons/oracle.svg" alt="">Oracle</span>
-              <span class="chip"><img src="assets/icons/mysql.svg" alt="">MySQL</span>
-              <span class="chip"><img src="assets/icons/cassandra.svg" alt="">Cassandra</span>
-            </div>
-          </article>
-          <article class="panel skill-group">
-            <h3>Leadership</h3>
-            <div class="chips">
-              <span class="chip">Team leadership</span>
-              <span class="chip">Mentoring</span>
-              <span class="chip">Code review</span>
-              <span class="chip">Technical roadmap</span>
+                <div>
+                  <dt>Research Analyst · BG Financial Services Technology Consulting <span>Feb 2018 – Aug 2018</span></dt>
+                  <dd>Automated cryptocurrency API ingestion and ML forecasting models.</dd>
+                </div>
+                <div>
+                  <dt>Project Engineer · Wipro Limited, India <span>Feb 2015 – Jul 2015</span></dt>
+                  <dd>MediClaim on JDEdwards to automate medical claims processing.</dd>
+                </div>
+              </dl>
             </div>
           </article>
         </div>
@@ -245,100 +251,135 @@
         <h2 class="section-title">Case studies</h2>
         <div class="cases">
           <article class="case">
-            <p class="lang">Databricks · Delta Lake · PySpark · Looker · pytest</p>
-            <h3>A new outbound feed is a config file</h3>
-            <p>
-              Each new partner used to mean another custom outbound job and
-              about three days of engineering. I led a PySpark framework on
-              Databricks that reads claims from Delta tables and writes the
-              partner file. A new feed is a config file. Build time went from
-              3 days to about 3 hours.
-            </p>
-            <p>
-              Config over custom code was a deliberate trade. New partners kept
-              coming, so onboarding speed mattered more than full flexibility.
-              The rare partner with an unusual requirement gets an extension
-              point instead of a fork of the pipeline.
-            </p>
-            <p>
-              Before writing any code, I sat down with Ops and Compliance to agree
-              on what a complete delivery meant. The job keeps track of where each
-              claim was sent, so when someone asks, the answer already exists.
-              pytest and business-rule checks run before a file leaves the
-              platform. Looker shows volume, latency, failures, and backlog.
-            </p>
-            <p>
-              Claims miss the cutoff. Incremental load picks those up on the
-              next run, so they still go out without reloading the whole
-              history.
-            </p>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/databricks.svg" alt="">Databricks</span>
-              <span class="chip"><img src="assets/icons/delta.svg" alt="">Delta Lake</span>
-              <span class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</span>
-              <span class="chip"><img src="assets/icons/looker.svg" alt="">Looker</span>
-              <span class="chip"><img src="assets/icons/pytest.svg" alt="">pytest</span>
-              <span class="chip">Incremental load</span>
-              <span class="chip">Send history</span>
+            <div class="case-side">
+              <span class="case-num">01</span>
+              <h3>A new outbound feed is a config file</h3>
+              <div class="case-outcome">
+                <strong>3 days → 3 hrs</strong>
+                <span>to stand up a new feed</span>
+              </div>
+              <div class="chips">
+                <span class="chip"><img src="assets/icons/databricks.svg" alt="">Databricks</span>
+                <span class="chip"><img src="assets/icons/delta.svg" alt="">Delta Lake</span>
+                <span class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</span>
+                <span class="chip"><img src="assets/icons/looker.svg" alt="">Looker</span>
+                <span class="chip"><img src="assets/icons/pytest.svg" alt="">pytest</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <h4>The problem</h4>
+              <p>
+                Each new partner used to mean another custom outbound job and
+                about three days of engineering.
+              </p>
+              <h4>What I built</h4>
+              <p>
+                I led a PySpark framework on Databricks that reads claims from
+                Delta tables and writes the partner file. A new feed is a config
+                file. Claims miss the cutoff; incremental load picks those up on
+                the next run, so they still go out without reloading the whole
+                history.
+              </p>
+              <h4>The trade-off</h4>
+              <p>
+                Config over custom code was deliberate. New partners kept coming,
+                so onboarding speed mattered more than full flexibility. The rare
+                partner with an unusual requirement gets an extension point
+                instead of a fork of the pipeline.
+              </p>
+              <h4>How it stays trusted</h4>
+              <p>
+                Before writing any code, I sat down with Ops and Compliance to
+                agree on what a complete delivery meant. The job keeps track of
+                where each claim was sent, so when someone asks, the answer
+                already exists. pytest and business-rule checks run before a file
+                leaves the platform. Looker shows volume, latency, failures, and
+                backlog.
+              </p>
             </div>
           </article>
 
           <article class="case">
-            <p class="lang">Customer.io · Amplitude · email broadcast</p>
-            <h3>Email broadcasts and outreach events in Customer.io</h3>
-            <p>
-              Every new campaign or audience used to start with a manual data
-              pull. I worked with Marketing and Product on the attributes and
-              events they actually segment on, then designed the Customer.io
-              integration around them. Email broadcasts for day-to-day comms and
-              claims-processing updates go out without a new export for every
-              send.
-            </p>
-            <p>
-              Consistent field mappings and event schemas are what make it
-              self-serve. Marketing sets up a campaign against fields that do
-              not shift under them, so they are not asking engineering for help
-              every time.
-            </p>
-            <p>
-              The same path publishes events into Customer.io for outreach.
-              Amplitude events from the website and the app sit next to that
-              membership data, so a stall in a flow or a completed claim step
-              can trigger a targeted message instead of a blast to the book.
-            </p>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/customerio.svg" alt="">Customer.io</span>
-              <span class="chip"><img src="assets/icons/amplitude.svg" alt="">Amplitude</span>
-              <span class="chip">Email broadcast</span>
-              <span class="chip">Claims events</span>
-              <span class="chip">Outreach</span>
+            <div class="case-side">
+              <span class="case-num">02</span>
+              <h3>Email broadcasts and outreach events in Customer.io</h3>
+              <div class="case-outcome">
+                <strong>No export per send</strong>
+                <span>Marketing runs campaigns on its own</span>
+              </div>
+              <div class="chips">
+                <span class="chip"><img src="assets/icons/customerio.svg" alt="">Customer.io</span>
+                <span class="chip"><img src="assets/icons/amplitude.svg" alt="">Amplitude</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <h4>The problem</h4>
+              <p>
+                Every new campaign or audience used to start with a manual data
+                pull.
+              </p>
+              <h4>What I built</h4>
+              <p>
+                I worked with Marketing and Product on the attributes and events
+                they actually segment on, then designed the Customer.io
+                integration around them. Email broadcasts for day-to-day comms
+                and claims-processing updates go out without a new export for
+                every send.
+              </p>
+              <p>
+                The same path publishes events into Customer.io for outreach.
+                Amplitude events from the website and the app sit next to that
+                membership data, so a stall in a flow or a completed claim step
+                can trigger a targeted message instead of a blast to the book.
+              </p>
+              <h4>Why it holds up</h4>
+              <p>
+                Consistent field mappings and event schemas are what make it
+                self-serve. Marketing sets up a campaign against fields that do
+                not shift under them, so they are not asking engineering for help
+                every time.
+              </p>
             </div>
           </article>
 
           <article class="case">
-            <p class="lang">Oracle · Python · Shell · SFTP · Tableau</p>
-            <h3>Inbound framework: SFTP sync to analytics-ready data</h3>
-            <p>
-              Upstream files arrived on SFTP on their own clocks, in their own
-              layouts. I architected an inbound framework in Python and shell
-              scripting that discovered, pulled, and synced those drops —
-              landing raw files, tracking what had already been loaded, and
-              retrying the rest without manual copies. Oracle held the
-              structured store the loads landed in and served from.
-            </p>
-            <p>
-              Once in, the same path prepared data for Tableau: typed tables,
-              consistent keys, and downstream-friendly grain so analysts were
-              not cleaning vendor files in the workbook. Inbound and outbound
-              shared the same reliability ideas — idempotent loads, visible
-              failures, and checks before anything was marked ready.
-            </p>
-            <div class="chips">
-              <span class="chip"><img src="assets/icons/oracle.svg" alt="">Oracle</span>
-              <span class="chip"><img src="assets/icons/python.svg" alt="">Python</span>
-              <span class="chip"><img src="assets/icons/shell.svg" alt="">Shell</span>
-              <span class="chip"><img src="assets/icons/sftp.svg" alt="">SFTP</span>
-              <span class="chip"><img src="assets/icons/tableau.svg" alt="">Tableau</span>
+            <div class="case-side">
+              <span class="case-num">03</span>
+              <h3>Inbound framework: SFTP sync to analytics-ready data</h3>
+              <div class="case-outcome">
+                <strong>SFTP → Tableau</strong>
+                <span>no manual copies in between</span>
+              </div>
+              <div class="chips">
+                <span class="chip"><img src="assets/icons/oracle.svg" alt="">Oracle</span>
+                <span class="chip"><img src="assets/icons/python.svg" alt="">Python</span>
+                <span class="chip"><img src="assets/icons/shell.svg" alt="">Shell</span>
+                <span class="chip"><img src="assets/icons/sftp.svg" alt="">SFTP</span>
+                <span class="chip"><img src="assets/icons/tableau.svg" alt="">Tableau</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <h4>The problem</h4>
+              <p>
+                Upstream files arrived on SFTP on their own clocks, in their own
+                layouts.
+              </p>
+              <h4>What I built</h4>
+              <p>
+                I architected an inbound framework in Python and shell scripting
+                that discovered, pulled, and synced those drops — landing raw
+                files, tracking what had already been loaded, and retrying the
+                rest without manual copies. Oracle held the structured store the
+                loads landed in and served from.
+              </p>
+              <h4>Where it lands</h4>
+              <p>
+                The same path prepared data for Tableau: typed tables, consistent
+                keys, and downstream-friendly grain so analysts were not cleaning
+                vendor files in the workbook. Inbound and outbound shared the same
+                reliability ideas — idempotent loads, visible failures, and checks
+                before anything was marked ready.
+              </p>
             </div>
           </article>
         </div>
@@ -346,12 +387,83 @@
       </div>
     </section>
 
+    <section id="skills">
+      <div class="wrap">
+        <p class="section-label">Skills</p>
+        <h2 class="section-title">What I work with</h2>
+        <div class="skill-table">
+          <div class="skill-row">
+            <h3>Languages</h3>
+            <div class="chips">
+              <span class="chip"><img src="assets/icons/python.svg" alt="">Python</span>
+              <span class="chip"><img src="assets/icons/scala.svg" alt="">Scala</span>
+              <span class="chip"><img src="assets/icons/java.svg" alt="">Java</span>
+              <span class="chip"><img src="assets/icons/sql.svg" alt="">SQL</span>
+              <span class="chip"><img src="assets/icons/r.svg" alt="">R</span>
+              <span class="chip"><img src="assets/icons/shell.svg" alt="">Shell</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <h3>Big data &amp; distributed systems</h3>
+            <div class="chips">
+              <span class="chip"><img src="assets/icons/spark.svg" alt="">Apache Spark</span>
+              <span class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</span>
+              <span class="chip"><img src="assets/icons/spark.svg" alt="">Spark SQL</span>
+              <span class="chip"><img src="assets/icons/hadoop.svg" alt="">Hadoop</span>
+              <span class="chip"><img src="assets/icons/hive.svg" alt="">Hive</span>
+              <span class="chip"><img src="assets/icons/delta.svg" alt="">Delta Lake</span>
+              <span class="chip"><img src="assets/icons/iceberg.svg" alt="">Iceberg</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <h3>Platforms &amp; cloud</h3>
+            <div class="chips">
+              <span class="chip"><img src="assets/icons/databricks.svg" alt="">Databricks</span>
+              <span class="chip"><img src="assets/icons/delta.svg" alt="">Delta Live Tables</span>
+              <span class="chip"><img src="assets/icons/airflow.svg" alt="">Airflow</span>
+              <span class="chip"><img src="assets/icons/ec2.svg" alt="">AWS EC2</span>
+              <span class="chip"><img src="assets/icons/s3.svg" alt="">AWS S3</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <h3>BI tools</h3>
+            <div class="chips">
+              <span class="chip"><img src="assets/icons/looker.svg" alt="">Looker</span>
+              <span class="chip"><img src="assets/icons/tableau.svg" alt="">Tableau</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <h3>Databases</h3>
+            <div class="chips">
+              <span class="chip"><img src="assets/icons/sqlserver.svg" alt="">SQL Server</span>
+              <span class="chip"><img src="assets/icons/oracle.svg" alt="">Oracle</span>
+              <span class="chip"><img src="assets/icons/mysql.svg" alt="">MySQL</span>
+              <span class="chip"><img src="assets/icons/cassandra.svg" alt="">Cassandra</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <h3>Leadership</h3>
+            <div class="chips">
+              <span class="chip">Team leadership</span>
+              <span class="chip">Mentoring</span>
+              <span class="chip">Code review</span>
+              <span class="chip">Technical roadmap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="wrap">
         <div class="contact-panel">
-          <p class="section-label">Contact</p>
-          <h2>Let’s talk about your next data platform.</h2>
-          <p>Open to conversations about data engineering, tech leadership, and building teams that ship reliable systems. Use the form — your note is forwarded to me, and this page does not publish an email or phone number.</p>
+          <div class="contact-copy">
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk about your next data platform.</h2>
+            <p>Open to conversations about data engineering, tech leadership, and building teams that ship reliable systems.</p>
+            <p class="contact-fine">Your note is forwarded to me. This page does not publish an email or phone number.</p>
+            <p class="signoff">May the insights of data be with you.</p>
+          </div>
           <form
             class="reach-form"
             id="reach-out"
@@ -382,7 +494,6 @@
             </div>
             <p class="form-status" data-form-status role="status" aria-live="polite"></p>
           </form>
-          <p class="signoff">May the insights of data be with you.</p>
         </div>
       </div>
     </section>
@@ -391,10 +502,10 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© <span data-year>2026</span> Sasidhar Mukthinuthalapati</span>
-      <span>May the insights of data be with you.</span>
+      <span>Chicago, IL</span>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
