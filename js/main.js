@@ -38,6 +38,28 @@ const spy = new IntersectionObserver(
 
 sections.forEach((section) => spy.observe(section));
 
+document.documentElement.classList.add("js");
+
+const popTargets = document.querySelectorAll(
+  ".section-title, .now-card, .principle-list li, .job, .case, .skill-table, .contact-panel"
+);
+
+const popper = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      popper.unobserve(entry.target);
+    });
+  },
+  { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+);
+
+popTargets.forEach((el) => {
+  el.classList.add("pop-in");
+  popper.observe(el);
+});
+
 const year = document.querySelector("[data-year]");
 if (year) year.textContent = String(new Date().getFullYear());
 
