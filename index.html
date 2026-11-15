@@ -38,8 +38,8 @@
       <p class="eyebrow reveal">Chicago · Senior Data Engineer · Tech Lead</p>
       <h1 class="reveal">Platforms that deliver. On time. With trust.</h1>
       <p class="lede reveal">
-        I lead data teams and build high-reliability ELT systems — the kind operations
-        and engineering actually depend on every day.
+        I build data platforms that take less time to stand up, move more data,
+        and cost less to run.
       </p>
       <div class="actions reveal">
         <a class="btn btn-primary" href="#contact">Get in touch</a>
@@ -49,20 +49,19 @@
 
       <div class="metrics">
         <article class="metric reveal">
-          <strong>8+</strong>
-          <span>years building data platforms</span>
-        </article>
-        <article class="metric reveal">
-          <strong>80%</strong>
-          <span>faster outbound pipeline runtime</span>
-        </article>
-        <article class="metric reveal">
-          <strong>$75K+</strong>
-          <span>saved yearly by the ingestion framework</span>
-        </article>
-        <article class="metric reveal">
+          <p class="step">Stand it up</p>
           <strong>3 hrs</strong>
-          <span>new pipeline time, down from 3 days</span>
+          <span>A new outbound feed, down from 3 days.</span>
+        </article>
+        <article class="metric reveal">
+          <p class="step">Move more</p>
+          <strong>85%</strong>
+          <span>More throughput through the ingestion framework.</span>
+        </article>
+        <article class="metric reveal">
+          <p class="step">Spend less</p>
+          <strong>$75K+</strong>
+          <span>A year kept off that same infrastructure.</span>
         </article>
       </div>
     </section>
@@ -81,6 +80,12 @@
             <p>
               I care about the last mile — partner-facing delivery, operational metrics,
               and the reviews and mentorship that keep a team shipping without firefighting.
+            </p>
+            <p>
+              The tools changed from Hive and Sqoop to Databricks. The habits
+              did not: config over custom code, loads that are safe to rerun,
+              checks before anything is marked ready, and a clear owner for
+              every failure.
             </p>
             <p>B.S. and M.S. in Computer Science. Based in Chicago.</p>
           </div>
@@ -119,10 +124,10 @@
             </div>
             <ul>
               <li><strong>Team leadership:</strong> Manage a cross-functional team of 5 engineers — task assignment, code reviews, and technical mentorship. SME for outbound claims data.</li>
-              <li><strong>Outbound delivery framework:</strong> Architected and led a Databricks Lakehouse framework on Delta tables and PySpark that cut new-pipeline time from 3 days to 3 hours and runtime by about 80%. Built for efficiency, observability, governance, and auditability — including where each claim was sent — with incremental load that catches late-arriving claims so delivery stays complete.</li>
+              <li><strong>Outbound delivery:</strong> Led a PySpark framework on Databricks, designed with Ops and Compliance, that reads claims from Delta tables. A new outbound feed is a config file, so a feed that took 3 days now takes about 3 hours. The job shows where each claim was sent. Incremental load picks up claims that landed after the last cutoff, so a late claim still goes out.</li>
               <li><strong>Observability:</strong> Designed real-time metrics, anomaly detection, and alerting so SLA management is proactive instead of reactive.</li>
-              <li><strong>Data quality:</strong> Built modular validation layers that raised reliability and trust in partner-facing datasets.</li>
-              <li><strong>Customer.io:</strong> Designed a scalable ingestion path for member and claims data, including field mappings and event schemas for lifecycle campaigns.</li>
+              <li><strong>Data quality:</strong> Built a modular validation layer that runs before a dataset is marked ready, so schema and completeness issues surface before delivery instead of after.</li>
+              <li><strong>Customer.io:</strong> Built the path that feeds Customer.io for email broadcasts — including claims-processing updates — and publishes events that power targeted outreach.</li>
               <li><strong>Self-service analytics:</strong> Looker dashboards on operational KPIs — latency, volume, failure rates — for ops, engineering, and leadership.</li>
             </ul>
           </article>
@@ -141,7 +146,7 @@
               <div class="dates">Sept 2018 – Apr 2022</div>
             </div>
             <ul>
-              <li><strong>Ingestion framework:</strong> Python, Shell, Hive, and Sqoop pipeline that improved throughput by 85% and saved $75K+ a year.</li>
+              <li><strong>Ingestion framework:</strong> Python, Shell, Hive, and Sqoop pipeline built around idempotent loads and state tracking, so a rerun picks up where it stopped. Improved throughput by 85% and saved $75K+ a year.</li>
               <li><strong>Monitoring:</strong> Proactive alerting for QA and ELT stability, shortening incident response and stabilizing production delivery.</li>
               <li><strong>Regulatory compliance:</strong> Led medication data audits with PL/SQL and complex SQL across pharmacy and claims datasets.</li>
               <li><strong>Mentorship:</strong> Coached the team on automation, auditing, and scalable data engineering.</li>
@@ -213,14 +218,21 @@
             </div>
           </article>
           <article class="panel skill-group">
-            <h3>Databases &amp; leadership</h3>
+            <h3>Databases</h3>
             <div class="chips">
               <span class="chip"><img src="assets/icons/sqlserver.svg" alt="">SQL Server</span>
               <span class="chip"><img src="assets/icons/oracle.svg" alt="">Oracle</span>
               <span class="chip"><img src="assets/icons/mysql.svg" alt="">MySQL</span>
               <span class="chip"><img src="assets/icons/cassandra.svg" alt="">Cassandra</span>
+            </div>
+          </article>
+          <article class="panel skill-group">
+            <h3>Leadership</h3>
+            <div class="chips">
               <span class="chip">Team leadership</span>
+              <span class="chip">Mentoring</span>
               <span class="chip">Code review</span>
+              <span class="chip">Technical roadmap</span>
             </div>
           </article>
         </div>
@@ -234,26 +246,31 @@
         <div class="cases">
           <article class="case">
             <p class="lang">Databricks · Delta Lake · PySpark · Looker · pytest</p>
-            <h3>Outbound claims delivery with lineage and late-arriving loads</h3>
+            <h3>A new outbound feed is a config file</h3>
             <p>
-              Partner delivery used to mean a new outbound pipeline for every
-              destination. I architected and led a Databricks Lakehouse
-              framework on Delta tables and PySpark so a new feed is
-              configuration and reuse — development time dropped from 3 days
-              to 3 hours, runtime about 80%. The same path now powers outbound
-              delivery.
+              Each new partner used to mean another custom outbound job and
+              about three days of engineering. I led a PySpark framework on
+              Databricks that reads claims from Delta tables and writes the
+              partner file. A new feed is a config file. Build time went from
+              3 days to about 3 hours.
             </p>
             <p>
-              Looker sits on operational metrics as the observability layer:
-              files out, volume, latency, and failures. Underneath, pytest and
-              a validation layer catch schema and completeness issues before
-              a partner does. The platform is built for governance and
-              auditability: every location a claim was sent is on the trail.
+              Config over custom code was a deliberate trade. New partners kept
+              coming, so onboarding speed mattered more than full flexibility.
+              The rare partner with an unusual requirement gets an extension
+              point instead of a fork of the pipeline.
             </p>
             <p>
-              When incremental load is on, late-arriving claims are picked up
-              in a later run instead of being dropped. Delivery stays complete,
-              with no silent gap in the book.
+              Before writing any code, I sat down with Ops and Compliance to agree
+              on what a complete delivery meant. The job keeps track of where each
+              claim was sent, so when someone asks, the answer already exists.
+              pytest and business-rule checks run before a file leaves the
+              platform. Looker shows volume, latency, failures, and backlog.
+            </p>
+            <p>
+              Claims miss the cutoff. Incremental load picks those up on the
+              next run, so they still go out without reloading the whole
+              history.
             </p>
             <div class="chips">
               <span class="chip"><img src="assets/icons/databricks.svg" alt="">Databricks</span>
@@ -262,36 +279,39 @@
               <span class="chip"><img src="assets/icons/looker.svg" alt="">Looker</span>
               <span class="chip"><img src="assets/icons/pytest.svg" alt="">pytest</span>
               <span class="chip">Incremental load</span>
-              <span class="chip">Lineage / audit</span>
+              <span class="chip">Send history</span>
             </div>
           </article>
 
           <article class="case">
-            <p class="lang">Customer.io · Amplitude · lifecycle email</p>
-            <h3>Targeted member campaigns from product behavior</h3>
+            <p class="lang">Customer.io · Amplitude · email broadcast</p>
+            <h3>Email broadcasts and outreach events in Customer.io</h3>
             <p>
-              Marketing needed broadcast and campaign management that was not a
-              one-off export. I designed the Customer.io integration so member and
-              claims attributes, plus event schemas, landed in a shape the team
-              could use for automated emails and lifecycle campaigns — without
-              waiting on a new pipeline for every send.
+              Every new campaign or audience used to start with a manual data
+              pull. I worked with Marketing and Product on the attributes and
+              events they actually segment on, then designed the Customer.io
+              integration around them. Email broadcasts for day-to-day comms and
+              claims-processing updates go out without a new export for every
+              send.
             </p>
             <p>
-              Amplitude events from the website and the app fed the same
-              Customer.io path. Product behavior — who signed in, who stalled in
-              a flow, who completed a key action — sat next to membership data,
-              so outreach could be targeted instead of sprayed to the whole book.
+              Consistent field mappings and event schemas are what make it
+              self-serve. Marketing sets up a campaign against fields that do
+              not shift under them, so they are not asking engineering for help
+              every time.
             </p>
             <p>
-              The result was less time assembling lists by hand, and a clearer
-              read on how members actually engaged — opens, reads, and campaign
-              performance — instead of guessing after the send.
+              The same path publishes events into Customer.io for outreach.
+              Amplitude events from the website and the app sit next to that
+              membership data, so a stall in a flow or a completed claim step
+              can trigger a targeted message instead of a blast to the book.
             </p>
             <div class="chips">
               <span class="chip"><img src="assets/icons/customerio.svg" alt="">Customer.io</span>
               <span class="chip"><img src="assets/icons/amplitude.svg" alt="">Amplitude</span>
-              <span class="chip">Event schemas</span>
-              <span class="chip">Lifecycle campaigns</span>
+              <span class="chip">Email broadcast</span>
+              <span class="chip">Claims events</span>
+              <span class="chip">Outreach</span>
             </div>
           </article>
 
