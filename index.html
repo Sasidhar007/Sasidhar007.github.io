@@ -53,42 +53,125 @@
           </p>
         </div>
 
-        <figure class="flow reveal" aria-label="Outbound flow: records are read from Delta tables, a config-driven PySpark job on Databricks runs checks, and files go out to each destination.">
-          <div class="flow-bar">
-            <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>outbound · daily run</span>
-          </div>
-          <div class="flow-body">
-            <div class="flow-node">
-              <span class="flow-k">Read</span>
-              <strong>Source records</strong>
-              <small>Delta tables</small>
-            </div>
-            <div class="flow-pipe" aria-hidden="true"><i></i></div>
-            <div class="flow-node flow-node-main">
-              <span class="flow-k">Run</span>
-              <strong>PySpark on Databricks</strong>
-              <small>one config per feed</small>
-              <ul class="flow-checks">
-                <li>schema checks</li>
-                <li>business rules</li>
-                <li>send history</li>
-              </ul>
-            </div>
-            <div class="flow-pipe" aria-hidden="true"><i></i></div>
-            <div class="flow-out">
-              <div class="flow-node flow-node-sm"><strong>Destination A</strong></div>
-              <div class="flow-node flow-node-sm"><strong>Destination B</strong></div>
-              <div class="flow-node flow-node-sm flow-node-new"><strong>New feed</strong><small>config only</small></div>
-            </div>
-          </div>
-          <pre class="flow-config" aria-hidden="true"><span class="c"># new_feed.yml</span>
+        <div class="flow-carousel reveal" data-flow-carousel role="region" aria-label="Data workflow slideshow">
+          <div class="flow-slides">
+            <figure class="flow" id="flow-outbound" data-flow-slide aria-label="Outbound flow: records are read from Delta tables, a config-driven PySpark job on Databricks runs checks, and files go out to each destination.">
+              <div class="flow-bar">
+                <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>outbound · daily run</span>
+              </div>
+              <div class="flow-body">
+                <div class="flow-node">
+                  <span class="flow-k">Read</span>
+                  <strong>Source records</strong>
+                  <small>Delta tables</small>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"><i></i></div>
+                <div class="flow-node flow-node-main">
+                  <span class="flow-k">Run</span>
+                  <strong>PySpark on Databricks</strong>
+                  <small>one config per feed</small>
+                  <ul class="flow-checks">
+                    <li>schema checks</li>
+                    <li>business rules</li>
+                    <li>send history</li>
+                  </ul>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"><i></i></div>
+                <div class="flow-out">
+                  <div class="flow-node flow-node-sm"><strong>Destination A</strong></div>
+                  <div class="flow-node flow-node-sm"><strong>Destination B</strong></div>
+                  <div class="flow-node flow-node-sm flow-node-new"><strong>New feed</strong><small>config only</small></div>
+                </div>
+              </div>
+              <pre class="flow-config" aria-hidden="true"><span class="c"># new_feed.yml</span>
 <span class="k">feed:</span>        destination_c
 <span class="k">source:</span>      source_table
 <span class="k">format:</span>      csv
 <span class="k">schedule:</span>    daily
 <span class="k">checks:</span>      [schema, rules]</pre>
-        </figure>
+            </figure>
+
+            <figure class="flow" id="flow-inbound" data-flow-slide hidden aria-label="Inbound flow from partner SFTP drops through Python and Shell to Oracle and Tableau.">
+              <div class="flow-bar">
+                <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>inbound · file ingestion</span>
+              </div>
+              <div class="flow-body">
+                <div class="flow-node">
+                  <span class="flow-k">Discover</span>
+                  <strong>Partner files</strong>
+                  <small>SFTP drops</small>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"><i></i></div>
+                <div class="flow-node flow-node-main">
+                  <span class="flow-k">Ingest</span>
+                  <strong>Python + Shell</strong>
+                  <small>incremental, restartable loads</small>
+                  <ul class="flow-checks">
+                    <li>land raw files</li>
+                    <li>track loaded files</li>
+                    <li>retry failures</li>
+                  </ul>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"><i></i></div>
+                <div class="flow-out">
+                  <div class="flow-node flow-node-sm"><strong>Raw files</strong></div>
+                  <div class="flow-node flow-node-sm"><strong>Oracle tables</strong></div>
+                  <div class="flow-node flow-node-sm flow-node-new"><strong>Tableau-ready data</strong><small>typed, consistent keys</small></div>
+                </div>
+              </div>
+              <pre class="flow-config" aria-hidden="true"><span class="c"># ingestion run</span>
+<span class="k">source:</span>    partner_sftp
+<span class="k">landing:</span>   raw_files
+<span class="k">state:</span>     loaded_files
+<span class="k">target:</span>    oracle
+<span class="k">serving:</span>   tableau</pre>
+            </figure>
+
+            <figure class="flow" id="flow-campaigns" data-flow-slide hidden aria-label="Campaign flow from membership data and Amplitude events through Customer.io to email broadcasts and triggered outreach.">
+              <div class="flow-bar">
+                <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>campaigns · audience to send</span>
+              </div>
+              <div class="flow-body">
+                <div class="flow-node">
+                  <span class="flow-k">Sync</span>
+                  <strong>Membership + events</strong>
+                  <small>Amplitude · web and app</small>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"><i></i></div>
+                <div class="flow-node flow-node-main">
+                  <span class="flow-k">Orchestrate</span>
+                  <strong>Customer.io</strong>
+                  <small>Marketing configures campaigns</small>
+                  <ul class="flow-checks">
+                    <li>map attributes</li>
+                    <li>segment audiences</li>
+                    <li>set event triggers</li>
+                  </ul>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"><i></i></div>
+                <div class="flow-out">
+                  <div class="flow-node flow-node-sm"><strong>Email broadcasts</strong></div>
+                  <div class="flow-node flow-node-sm"><strong>Claims updates</strong></div>
+                  <div class="flow-node flow-node-sm flow-node-new"><strong>Targeted outreach</strong><small>event-triggered</small></div>
+                </div>
+              </div>
+              <pre class="flow-config" aria-hidden="true"><span class="c"># example campaign</span>
+<span class="k">audience:</span>  members_with_claims
+<span class="k">trigger:</span>   claim_step_completed
+<span class="k">channel:</span>   email
+<span class="k">type:</span>      event_triggered
+<span class="k">platform:</span>  customer_io</pre>
+            </figure>
+          </div>
+          <div class="flow-controls" hidden>
+            <button type="button" data-flow-select aria-controls="flow-outbound" aria-pressed="true">Outbound</button>
+            <button type="button" data-flow-select aria-controls="flow-inbound" aria-pressed="false">Inbound</button>
+            <button type="button" data-flow-select aria-controls="flow-campaigns" aria-pressed="false">Campaigns</button>
+          </div>
+        </div>
       </div>
 
       <div class="wrap">

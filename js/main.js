@@ -63,6 +63,44 @@ popTargets.forEach((el) => {
 const year = document.querySelector("[data-year]");
 if (year) year.textContent = String(new Date().getFullYear());
 
+const carousel = document.querySelector("[data-flow-carousel]");
+if (carousel) {
+  const slides = [...carousel.querySelectorAll("[data-flow-slide]")];
+  const selectors = [...carousel.querySelectorAll("[data-flow-select]")];
+  let currentSlide = 0;
+  let timer;
+
+  function showSlide(index) {
+    currentSlide = index;
+    slides.forEach((slide, position) => {
+      slide.hidden = position !== index;
+      slide.setAttribute("aria-hidden", String(position !== index));
+      selectors[position].setAttribute("aria-pressed", String(position === index));
+    });
+  }
+
+  function updatePlayback() {
+    clearInterval(timer);
+    if (!document.hidden) {
+      timer = setInterval(() => showSlide((currentSlide + 1) % slides.length), 4000);
+    }
+  }
+
+  selectors.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      showSlide(index);
+      updatePlayback();
+    });
+  });
+
+  document.addEventListener("visibilitychange", updatePlayback);
+
+  showSlide(0);
+  carousel.classList.add("is-ready");
+  carousel.querySelector(".flow-controls").hidden = false;
+  updatePlayback();
+}
+
 const form = document.querySelector("#reach-out");
 const statusEl = document.querySelector("[data-form-status]");
 
